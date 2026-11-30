@@ -231,13 +231,120 @@ namespace BibliotecaMenuEv06
             Pause();
         }
 
-        // Stubs temporales de los siguientes módulos
+        // =========================================================================
+        // 2) MÓDULO DE USUARIOS (feature/users-menu)
+        // =========================================================================
         static void ShowUsersMenu()
         {
-            Console.WriteLine("\n[Usuarios] -> Módulo en construcción...");
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 2. GESTIÓN DE USUARIOS ===");
+                Console.WriteLine("1. Registrar usuario");
+                Console.WriteLine("2. Listar usuarios");
+                Console.WriteLine("3. Ver detalle (por ID/documento)");
+                Console.WriteLine("4. Actualizar usuario");
+                Console.WriteLine("5. Eliminar usuario");
+                Console.WriteLine("6. Volver al menú principal");
+
+                switch (ReadMenuOption(1, 6))
+                {
+                    case 1:
+                        RegisterUser();
+                        break;
+                    case 2:
+                        ListUsers();
+                        break;
+                    case 3:
+                        ViewUserDetail();
+                        break;
+                    case 4:
+                        UpdateUserMenu();
+                        break;
+                    case 5:
+                        DeleteUser();
+                        break;
+                    case 6:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void RegisterUser()
+        {
+            Console.WriteLine("\n[RegisterUser] -> Simulación: Registrando nuevo usuario lector con documento, nombre y contacto.");
             Pause();
         }
 
+        static void ListUsers()
+        {
+            Console.WriteLine("\n[ListUsers] -> Simulación: Listando todos los usuarios registrados en el sistema.");
+            Pause();
+        }
+
+        static void ViewUserDetail()
+        {
+            Console.WriteLine("\n[ViewUserDetail] -> Simulación: Consultando detalle del usuario por ID o número de documento.");
+            Pause();
+        }
+
+        static void UpdateUserMenu()
+        {
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 2.4 ACTUALIZAR USUARIO ===");
+                Console.WriteLine("1. Editar nombre");
+                Console.WriteLine("2. Editar contacto");
+                Console.WriteLine("3. Activar / desactivar");
+                Console.WriteLine("4. Volver al menú de Usuarios");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        EditUserName();
+                        break;
+                    case 2:
+                        EditUserContact();
+                        break;
+                    case 3:
+                        ToggleUserActiveStatus();
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void EditUserName()
+        {
+            Console.WriteLine("\n[EditUserName] -> Simulación: Modificando el nombre completo del usuario.");
+            Pause();
+        }
+
+        static void EditUserContact()
+        {
+            Console.WriteLine("\n[EditUserContact] -> Simulación: Modificando el correo o teléfono de contacto del usuario.");
+            Pause();
+        }
+
+        static void ToggleUserActiveStatus()
+        {
+            Console.WriteLine("\n[ToggleUserActiveStatus] -> Simulación: Alternando el estado del usuario entre Activo e Inactivo.");
+            Pause();
+        }
+
+        static void DeleteUser()
+        {
+            Console.WriteLine("\n[DeleteUser] -> Regla de validación: Validar no permitir eliminar si tiene préstamos activos.");
+            Pause();
+        }
+
+        // Stubs temporales de los siguientes módulos
         static void ShowLoansMenu()
         {
             Console.WriteLine("\n[Préstamos] -> Módulo en construcción...");
