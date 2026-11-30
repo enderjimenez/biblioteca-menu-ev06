@@ -564,10 +564,83 @@ namespace BibliotecaMenuEv06
             Pause();
         }
 
-        // Stub temporal del siguiente módulo
+        // =========================================================================
+        // 5) GUARDAR / CARGAR DATOS (feature/persistence-menu)
+        // =========================================================================
         static void ShowPersistenceMenu()
         {
-            Console.WriteLine("\n[Guardar / Cargar datos] -> Módulo en construcción...");
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 5. GUARDAR / CARGAR DATOS ===");
+                Console.WriteLine("1. Guardar datos");
+                Console.WriteLine("2. Cargar datos");
+                Console.WriteLine("3. Reiniciar datos");
+                Console.WriteLine("4. Volver al menú principal");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        SaveData();
+                        break;
+                    case 2:
+                        LoadData();
+                        break;
+                    case 3:
+                        if (ConfirmResetData())
+                        {
+                            ResetData();
+                        }
+                        else
+                        {
+                            Console.WriteLine("\nOperación cancelada. Los datos se mantienen intactos.");
+                            Pause();
+                        }
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void SaveData()
+        {
+            Console.WriteLine("\n[SaveData] -> Simulación: Guardando el estado actual del sistema en almacenamiento.");
+            Pause();
+        }
+
+        static void LoadData()
+        {
+            Console.WriteLine("\n[LoadData] -> Simulación: Cargando datos previamente guardados en el sistema.");
+            Pause();
+        }
+
+        static bool ConfirmResetData()
+        {
+            while (true)
+            {
+                Console.Write("\n¿Está seguro de que desea reiniciar todos los datos? (S/N): ");
+                string answer = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
+
+                if (answer == "S")
+                {
+                    return true;
+                }
+
+                if (answer == "N")
+                {
+                    return false;
+                }
+
+                Console.WriteLine("[Error]: Respuesta inválida. Ingrese únicamente 'S' para confirmar o 'N' para cancelar.");
+            }
+        }
+
+        static void ResetData()
+        {
+            Console.WriteLine("\n[ResetData] -> Simulación: Todos los datos del sistema han sido restablecidos a su estado inicial.");
             Pause();
         }
     }
