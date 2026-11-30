@@ -31,7 +31,7 @@ namespace BibliotecaMenuEv06
                         ShowPersistenceMenu();
                         break;
                     case 6:
-                        exitRequested = true;
+                        exitRequested = ConfirmExitAndSave();
                         break;
                 }
             }
@@ -642,6 +642,32 @@ namespace BibliotecaMenuEv06
         {
             Console.WriteLine("\n[ResetData] -> Simulación: Todos los datos del sistema han sido restablecidos a su estado inicial.");
             Pause();
+        }
+
+        // =========================================================================
+        // 6) FLUJO DE SALIDA (feature/exit-flow)
+        // =========================================================================
+        static bool ConfirmExitAndSave()
+        {
+            while (true)
+            {
+                Console.Write("\n¿Desea guardar los cambios antes de salir? (S/N): ");
+                string answer = (Console.ReadLine() ?? "").Trim().ToUpperInvariant();
+
+                if (answer == "S")
+                {
+                    SaveData();
+                    return true;
+                }
+
+                if (answer == "N")
+                {
+                    Console.WriteLine("\nSaliendo sin guardar cambios...");
+                    return true;
+                }
+
+                Console.WriteLine("[Error]: Respuesta inválida. Ingrese únicamente 'S' para Sí o 'N' para No.");
+            }
         }
     }
 }
