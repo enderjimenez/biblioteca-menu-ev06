@@ -344,13 +344,124 @@ namespace BibliotecaMenuEv06
             Pause();
         }
 
-        // Stubs temporales de los siguientes módulos
+        // =========================================================================
+        // 3) MÓDULO DE PRÉSTAMOS (feature/loans-menu)
+        // =========================================================================
         static void ShowLoansMenu()
         {
-            Console.WriteLine("\n[Préstamos] -> Módulo en construcción...");
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 3. GESTIÓN DE PRÉSTAMOS ===");
+                Console.WriteLine("1. Crear préstamo");
+                Console.WriteLine("2. Listar préstamos");
+                Console.WriteLine("3. Ver detalle de préstamo (por ID)");
+                Console.WriteLine("4. Registrar devolución");
+                Console.WriteLine("5. Eliminar préstamo");
+                Console.WriteLine("6. Volver al menú principal");
+
+                switch (ReadMenuOption(1, 6))
+                {
+                    case 1:
+                        CreateLoan();
+                        break;
+                    case 2:
+                        ListLoansMenu();
+                        break;
+                    case 3:
+                        ViewLoanDetail();
+                        break;
+                    case 4:
+                        RegisterReturn();
+                        break;
+                    case 5:
+                        DeleteLoan();
+                        break;
+                    case 6:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void CreateLoan()
+        {
+            Console.WriteLine("\n[CreateLoan] -> Simulación de creación de préstamo. Validaciones requeridas:");
+            Console.WriteLine("  1. Verificar que el libro exista y esté disponible.");
+            Console.WriteLine("  2. Verificar que el usuario exista y se encuentre activo.");
+            Console.WriteLine("  3. Validar que el usuario no tenga préstamos vencidos ni supere el límite permitido.");
+            Console.WriteLine("  4. Asignar fecha de préstamo y fecha límite de devolución.");
             Pause();
         }
 
+        static void ListLoansMenu()
+        {
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 3.2 LISTAR PRÉSTAMOS ===");
+                Console.WriteLine("1. Todos");
+                Console.WriteLine("2. Activos");
+                Console.WriteLine("3. Cerrados");
+                Console.WriteLine("4. Volver al menú de Préstamos");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        ListLoansAll();
+                        break;
+                    case 2:
+                        ListLoansActive();
+                        break;
+                    case 3:
+                        ListLoansClosed();
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void ListLoansAll()
+        {
+            Console.WriteLine("\n[ListLoansAll] -> Simulación: Mostrando el historial completo de préstamos.");
+            Pause();
+        }
+
+        static void ListLoansActive()
+        {
+            Console.WriteLine("\n[ListLoansActive] -> Simulación: Mostrando los préstamos vigentes (pendientes de devolución).");
+            Pause();
+        }
+
+        static void ListLoansClosed()
+        {
+            Console.WriteLine("\n[ListLoansClosed] -> Simulación: Mostrando los préstamos cerrados / devueltos.");
+            Pause();
+        }
+
+        static void ViewLoanDetail()
+        {
+            Console.WriteLine("\n[ViewLoanDetail] -> Simulación: Consultando detalle completo del préstamo por ID.");
+            Pause();
+        }
+
+        static void RegisterReturn()
+        {
+            Console.WriteLine("\n[RegisterReturn] -> Simulación: Marcar préstamo como devuelto + actualizar estado del libro a disponible.");
+            Pause();
+        }
+
+        static void DeleteLoan()
+        {
+            Console.WriteLine("\n[DeleteLoan] -> Reglas sugeridas: Solo permitir eliminar préstamos cerrados o anulados por error administrativo.");
+            Pause();
+        }
+
+        // Stubs temporales de los siguientes módulos
         static void ShowSearchReportsMenu()
         {
             Console.WriteLine("\n[Búsquedas y reportes] -> Módulo en construcción...");
