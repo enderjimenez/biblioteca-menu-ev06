@@ -461,13 +461,110 @@ namespace BibliotecaMenuEv06
             Pause();
         }
 
-        // Stubs temporales de los siguientes módulos
+        // =========================================================================
+        // 4) BÚSQUEDAS Y REPORTES (feature/search-reports-menu)
+        // =========================================================================
         static void ShowSearchReportsMenu()
         {
-            Console.WriteLine("\n[Búsquedas y reportes] -> Módulo en construcción...");
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 4. BÚSQUEDAS Y REPORTES ===");
+                Console.WriteLine("1. Buscar libro (título/autor/id/categoría)");
+                Console.WriteLine("2. Buscar usuario (nombre/id)");
+                Console.WriteLine("3. Reportes");
+                Console.WriteLine("4. Volver al menú principal");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        SearchBook();
+                        break;
+                    case 2:
+                        SearchUser();
+                        break;
+                    case 3:
+                        ReportsMenu();
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void SearchBook()
+        {
+            Console.WriteLine("\n[SearchBook] -> Simulación: Filtrando libros por título, autor, ID o categoría.");
             Pause();
         }
 
+        static void SearchUser()
+        {
+            Console.WriteLine("\n[SearchUser] -> Simulación: Filtrando usuarios por nombre o identificador.");
+            Pause();
+        }
+
+        static void ReportsMenu()
+        {
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 4.3 REPORTES DEL SISTEMA ===");
+                Console.WriteLine("1. Reporte por usuario");
+                Console.WriteLine("2. Reporte por libro");
+                Console.WriteLine("3. Reporte de préstamos vencidos");
+                Console.WriteLine("4. Resumen general");
+                Console.WriteLine("5. Volver a Búsquedas y reportes");
+
+                switch (ReadMenuOption(1, 5))
+                {
+                    case 1:
+                        ReportByUser();
+                        break;
+                    case 2:
+                        ReportByBook();
+                        break;
+                    case 3:
+                        ReportOverdue();
+                        break;
+                    case 4:
+                        ReportSummary();
+                        break;
+                    case 5:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void ReportByUser()
+        {
+            Console.WriteLine("\n[ReportByUser] -> Simulación: Generando historial de préstamos agrupado por usuario.");
+            Pause();
+        }
+
+        static void ReportByBook()
+        {
+            Console.WriteLine("\n[ReportByBook] -> Simulación: Generando estadísticas de rotación y préstamos por libro.");
+            Pause();
+        }
+
+        static void ReportOverdue()
+        {
+            Console.WriteLine("\n[ReportOverdue] -> Simulación: Listando préstamos cuya fecha límite ya fue superada.");
+            Pause();
+        }
+
+        static void ReportSummary()
+        {
+            Console.WriteLine("\n[ReportSummary] -> Simulación: Mostrando KPIs generales (total libros, disponibles, prestados, usuarios activos).");
+            Pause();
+        }
+
+        // Stub temporal del siguiente módulo
         static void ShowPersistenceMenu()
         {
             Console.WriteLine("\n[Guardar / Cargar datos] -> Módulo en construcción...");
