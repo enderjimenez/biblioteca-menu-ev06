@@ -76,13 +76,162 @@ namespace BibliotecaMenuEv06
             Console.WriteLine("===================================================");
         }
 
-        // Stubs temporales de navegación (se implementarán en sus respectivas ramas)
+        // =========================================================================
+        // 1) MÓDULO DE LIBROS (feature/books-menu)
+        // =========================================================================
         static void ShowBooksMenu()
         {
-            Console.WriteLine("\n[Libros] -> Módulo en construcción...");
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 1. GESTIÓN DE LIBROS ===");
+                Console.WriteLine("1. Registrar libro");
+                Console.WriteLine("2. Listar libros");
+                Console.WriteLine("3. Ver detalle (por ID/ISBN)");
+                Console.WriteLine("4. Actualizar libro");
+                Console.WriteLine("5. Eliminar libro");
+                Console.WriteLine("6. Volver al menú principal");
+
+                switch (ReadMenuOption(1, 6))
+                {
+                    case 1:
+                        RegisterBook();
+                        break;
+                    case 2:
+                        ListBooksMenu();
+                        break;
+                    case 3:
+                        ViewBookDetail();
+                        break;
+                    case 4:
+                        UpdateBookMenu();
+                        break;
+                    case 5:
+                        DeleteBook();
+                        break;
+                    case 6:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void RegisterBook()
+        {
+            Console.WriteLine("\n[RegisterBook] -> Simulación: Solicitar ISBN, título, autor, año/categoría y registrar nuevo libro.");
             Pause();
         }
 
+        static void ListBooksMenu()
+        {
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 1.2 LISTAR LIBROS ===");
+                Console.WriteLine("1. Listar todos");
+                Console.WriteLine("2. Listar disponibles");
+                Console.WriteLine("3. Listar prestados");
+                Console.WriteLine("4. Volver al menú de Libros");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        ListBooksAll();
+                        break;
+                    case 2:
+                        ListBooksAvailable();
+                        break;
+                    case 3:
+                        ListBooksBorrowed();
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void ListBooksAll()
+        {
+            Console.WriteLine("\n[ListBooksAll] -> Simulación: Mostrando el catálogo completo de libros registrados.");
+            Pause();
+        }
+
+        static void ListBooksAvailable()
+        {
+            Console.WriteLine("\n[ListBooksAvailable] -> Simulación: Mostrando únicamente los libros con estado Disponible.");
+            Pause();
+        }
+
+        static void ListBooksBorrowed()
+        {
+            Console.WriteLine("\n[ListBooksBorrowed] -> Simulación: Mostrando únicamente los libros actualmente Prestados.");
+            Pause();
+        }
+
+        static void ViewBookDetail()
+        {
+            Console.WriteLine("\n[ViewBookDetail] -> Simulación: Buscando libro por ID o ISBN y mostrando ficha técnica completa.");
+            Pause();
+        }
+
+        static void UpdateBookMenu()
+        {
+            bool back = false;
+            while (!back)
+            {
+                Console.Clear();
+                Console.WriteLine("=== 1.4 ACTUALIZAR LIBRO ===");
+                Console.WriteLine("1. Editar título");
+                Console.WriteLine("2. Editar autor");
+                Console.WriteLine("3. Editar año / categoría");
+                Console.WriteLine("4. Volver al menú de Libros");
+
+                switch (ReadMenuOption(1, 4))
+                {
+                    case 1:
+                        EditBookTitle();
+                        break;
+                    case 2:
+                        EditBookAuthor();
+                        break;
+                    case 3:
+                        EditBookYearCategory();
+                        break;
+                    case 4:
+                        back = true;
+                        break;
+                }
+            }
+        }
+
+        static void EditBookTitle()
+        {
+            Console.WriteLine("\n[EditBookTitle] -> Simulación: Actualizando el título del libro seleccionado.");
+            Pause();
+        }
+
+        static void EditBookAuthor()
+        {
+            Console.WriteLine("\n[EditBookAuthor] -> Simulación: Actualizando el autor del libro seleccionado.");
+            Pause();
+        }
+
+        static void EditBookYearCategory()
+        {
+            Console.WriteLine("\n[EditBookYearCategory] -> Simulación: Actualizando el año de publicación y la categoría del libro.");
+            Pause();
+        }
+
+        static void DeleteBook()
+        {
+            Console.WriteLine("\n[DeleteBook] -> Regla de validación: Validar no permitir eliminar si el libro está prestado.");
+            Pause();
+        }
+
+        // Stubs temporales de los siguientes módulos
         static void ShowUsersMenu()
         {
             Console.WriteLine("\n[Usuarios] -> Módulo en construcción...");
